@@ -12,12 +12,12 @@ This section contains information on developing with PBrick
 
 Detailed information for each board, including pin-outs, resetting, and other useful information.
 
-[Nordic nRF52840 Dongle](boards/nRF52840-Dongle)
+[Nordic nRF52840 Dongle](nRF52840-Dongle)
 
-[Maker Diary USB Dongle](boards/Maker-Diary-USB-Dongle)
+[Maker Diary USB Dongle](Maker-Diary-USB-Dongle)
 
-[Sparkfun Pro nRF52 Mini](boards/Sparkfun-Pro-nRF52-Mini)
+[Sparkfun Pro nRF52 Mini](Sparkfun-Pro-nRF52-Mini)
 
 ## Bluetooth Control
 
-[Services](ble/Bluetooth-Services)
+[Services](Bluetooth-Services)

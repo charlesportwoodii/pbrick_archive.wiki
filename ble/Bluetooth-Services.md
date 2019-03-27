@@ -15,8 +15,8 @@ The PBrick service exports controls several controls. Details for each character
 
 | Characteristic                   | Detail                                  |
 |----------------------------------|-----------------------------------------|
-| [Lighting](services/pbrick/Lighting-Characteristic) | Provides programmable lighting control. |
-| [Motor](services/pbrick/Motor-Characteristic)       | Provides control for PWM motor. |
+| [Lighting](Lighting-Characteristic) | Provides programmable lighting control. |
+| [Motor](Motor-Characteristic)       | Provides control for PWM motor. |
 
 ## DFU Service
 
@@ -24,4 +24,4 @@ Details for the DFU service is listed as follows. The DFU services allows over-t
 
 | Characteristic                   | Detail                                  |
 |----------------------------------|-----------------------------------------|
-| [DFU](services/dfu/OTA-DFU-Mode) | Provides over-the-air firmware updates. |
+| [DFU](OTA-DFU-Mode) | Provides over-the-air firmware updates. |
