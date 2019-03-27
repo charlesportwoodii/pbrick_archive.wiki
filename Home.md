@@ -1,4 +1,10 @@
-Welcome to the PBrick Wiki! The wiki contains comprehensive documentation for existing and supported boards, information on how to add support for new boards, compiling the project,
+Welcome to the PBrick Wiki! The wiki contains comprehensive documentation for existing and supported boards, information on how to add support for new boards, compile the project, and details for the BLE services and characteristics advertised by the device.
+
+# About the Project
+
+For those interested in why this project was created.
+
+[About](About)
 
 ## Developing
 

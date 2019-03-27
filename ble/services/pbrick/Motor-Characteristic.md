@@ -23,3 +23,5 @@ Assuming a properly wired PWM0 AIN0 AIN1, a few examples are as follows.
 | 0x1032          | Reverse half speed    |
 | 0x1048          | Reverse 3/4 speed     |
 | 0x10FF, 0x0064  | Reverse Full Speed    |
+
+Your motor controls map to `PBRICK_PWM0_PWM`, `PBRICK_PWM0_P1`, `PBRICK_PWM0_P2` pins mapped in your boards `pbrick_board.h` file.
