@@ -6,19 +6,19 @@ Before you get started, you'll need to download and install a few dependencies.
 
 1. First, you need to download the latest ARM toolchain.
 
-[GNU Toolchain for ARM Cortex-M 8-2018-q4-major](https://developer.arm.com/tools-and-software/open-source-software/gnu-toolchain/gnu-rm/downloads)
+  [GNU Toolchain for ARM Cortex-M 8-2018-q4-major](https://developer.arm.com/tools-and-software/open-source-software/gnu-toolchain/gnu-rm/downloads)
 
-Development has been tested with 2018-q2-update and 2018-q4-major version. Your OS may provide an ARM toolchain. I recommend using 8-2018-q4-major provided in the link above.
+  Development has been tested with 2018-q2-update and 2018-q4-major version. Your OS may provide an ARM toolchain. I recommend using 8-2018-q4-major provided in the link above.
 
-After downloading and extracting the toolchain, add the `bin/` directory to your `$PATH` environment variable.
+  After downloading and extracting the toolchain, add the `bin/` directory to your `$PATH` environment variable.
 
 2. Next you need to download the Nordic SDK.
 
 [Nordic SDK 15.3.0](https://www.nordicsemi.com/Software-and-Tools/Software/nRF5-SDK)
 
-Extract the Nordic SDK and set `NORDIC_SDK_PATH` environment variable to the extracted directory.
+  Extract the Nordic SDK and set `NORDIC_SDK_PATH` environment variable to the extracted directory.
 
-> Note that you may need to adjust `components/toolchain/gcc/Makefile.posix` with the path to `gcc-arm-none-eabi-7-2018-q2-update/bin/`.
+  > Note that you may need to adjust `components/toolchain/gcc/Makefile.posix` with the path to `gcc-arm-none-eabi-7-2018-q2-update/bin/`.
 
 3. When flashing, you'll also need the [S140 Soft Device](https://www.nordicsemi.com/Software-and-Tools/Software/S140). For now, this can simply be downloaded and stored somewhere on disk.
 

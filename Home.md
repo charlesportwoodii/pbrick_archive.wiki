@@ -4,20 +4,20 @@ Welcome to the PBrick Wiki! The wiki contains comprehensive documentation for ex
 
 This section contains information on developing with PBrick
 
-[Getting Started Guide](getting-started.md)
+[Getting Started Guide](Getting-Started)
 
-[Adding support for new boards](adding-support-for-new-boards.md)
+[Adding support for new boards](Adding-Support-For-New-Boards)
 
 ## Boards
 
 Detailed information for each board, including pin-outs, resetting, and other useful information.
 
-[Nordic nRF52840 Dongle](boards/pca10059.md)
+[Nordic nRF52840 Dongle](boards/nRF52840-Dongle)
 
-[Maker Diary USB Dongle](boards/mdk-usb-dongle.md)
+[Maker Diary USB Dongle](boards/Maker-Diary-USB-Dongle)
 
-[Sparkfun Pro nRF52 Mini](boards/sparkfun-pro-mini)
+[Sparkfun Pro nRF52 Mini](boards/Sparkfun-Pro-nRF52-Mini)
 
 ## Bluetooth Control
 
-[Services](ble/services.md)
+[Services](ble/Bluetooth-Services)
