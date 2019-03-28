@@ -4,33 +4,31 @@ Within this section is documentation for getting a development environment set-u
 
 Before you get started, you'll need to download and install a few dependencies.
 
-1. First, you need to download the latest ARM toolchain.
+1. First, you need to download the latest [ARM toolchain](https://developer.arm.com/tools-and-software/open-source-software/gnu-toolchain/gnu-rm/downloads)
 
-  [GNU Toolchain for ARM Cortex-M 8-2018-q4-major](https://developer.arm.com/tools-and-software/open-source-software/gnu-toolchain/gnu-rm/downloads)
-
-  Development has been tested with 2018-q2-update and 2018-q4-major version. Your OS may provide an ARM toolchain. I recommend using 8-2018-q4-major provided in the link above.
+  > PBrick has been tested with `2018-q4-major`. Support for other toolchains is at the developers discretion.
 
   After downloading and extracting the toolchain, add the `bin/` directory to your `$PATH` environment variable.
 
-2. Next you need to download the Nordic SDK.
-
-[Nordic SDK 15.3.0](https://www.nordicsemi.com/Software-and-Tools/Software/nRF5-SDK)
+2. Download and install [Nordic SDK 15.3.0](https://www.nordicsemi.com/Software-and-Tools/Software/nRF5-SDK)
 
   Extract the Nordic SDK and set `NORDIC_SDK_PATH` environment variable to the extracted directory.
 
   > Note that you may need to adjust `components/toolchain/gcc/Makefile.posix` with the path to `gcc-arm-none-eabi-7-2018-q2-update/bin/`.
 
-3. When flashing, you'll also need the [S140 Soft Device](https://www.nordicsemi.com/Software-and-Tools/Software/S140). For now, this can simply be downloaded and stored somewhere on disk.
+3. Download or port the [Adafruit nRF52 Bootloader](https://github.com/adafruit/Adafruit_nRF52_Bootloader).
 
 4. Most chips can be flashed with [nRF Connect](https://www.nordicsemi.com/Software-and-Tools/Development-Tools/nRF-Connect-for-desktop). Other chips such as the [Sparkfun Pro nRF52 Mini](boards/sparkfun-pro-mini.md) can be flashed via the U2F USB interface.
 
-### Optional Tools
+5. The [nRF Command Line Tools](https://www.nordicsemi.com/Software-and-Tools/Development-Tools/nRF5-Command-Line-Tools) provide `mergehex` and `nrfjprog`, which you may need in the event of a bad flash or bootloader change.
 
-1. The [nRF Command Line Tools](https://www.nordicsemi.com/Software-and-Tools/Development-Tools/nRF5-Command-Line-Tools) provide `mergehex` and `nrfjprog`, which you may need in the event of a bad flash or bootloader change.
+6. If you have a J-Link SWD debugger [J-Link Commander](https://www.segger.com/products/debug-probes/j-link/tools/j-link-commander/) is also useful for debugging.
 
-2. If you have a J-Link SWD debugger [J-Link Commander](https://www.segger.com/products/debug-probes/j-link/tools/j-link-commander/) is also useful for debugging.
+7. Install [adafruit-nrfutil](https://github.com/adafruit/Adafruit_nRF52_nrfutil)
 
-### IDE
+  > pip3 install --user adafruit-nrfutil
+
+### Debugging
 
 Primary development is done using Visual Studio Code. However Segger Studio or any other IDE can be used.
 
@@ -44,7 +42,7 @@ In the event your chip becomes bricked however and you want to recover, I recomm
 
 ## Building PBrick
 
-Once you have all the software dependencies installed, compiling PBrick is as simple as running `make BOARD=<board>`. The board names are listed in the [boards](https://github.com/charlesportwoodii/pbrick/tree/master/boards) directory. Alternatively, if a board is not defined in your command a list of available boards will be printed out.
+Once you have all the software dependencies installed, compiling PBrick is as simple as running `make <board>`. The board names are listed in the [boards](https://github.com/charlesportwoodii/pbrick/tree/master/boards) directory. Alternatively, if a board is not defined in your command a list of available boards will be printed out.
 
 ```
 make
@@ -62,7 +60,7 @@ Preparing: _build/nrf52840_xxaa.bin
 DONE nrf52840_xxaa
 ```
 
-And a hex file that you can flash to your device will be found in the `boards/<board>/s140/armgcc/_build/` directory.
+After building, a board specific `hex` file will be placed in the root application directory.
 
 ## Flashing
 

@@ -94,44 +94,23 @@ Adding support for a new board is relatively straight-forward.
 
 5. Similar to your `custom_board.h`, most manufacturers will provide linker options to maximize available memory. Even with the soft-device, Pbrick is relatively small, so if you are unable to find an optimized linker file copy a linker file from the BLE_BLINKY app in the SDK BLE PERIPHIAL directory and rename it to `pbrick_gcc_nrf52.ld` and place it in your `armgcc` directory.
 
-6. Next, copy `pca10059/armgcc/Makefile` to your boards `armgcc` directory.
-
-    If your using a custom board, you'll need to make a few `CFLAGS` and `ASMFLAGS` changes.
-
-    > Note that diff style is used here.
-
-    Change your `CFLAGS` to use your `custom_board.h` configuration.
+6. Next, create a `Makefile` for your board in your boards `s140/armgcc` directory.
 
     ```
-    - CFLAGS += -DBOARD_PCA10059
-    + CFLAGS += -DBOARD_CUSTOM
+    include ../../../Makefile.boards
+
+    PROJECT_NAME := pbrick_<board_name>
+
+    CFLAGS += -DBOARD_CUSTOM
+    CFLAGS += -DCONFIG_GPIO_AS_PINRESET
+
+    ASMFLAGS += -DBOARD_CUSTOM
+    ASMFLAGS += -DCONFIG_GPIO_AS_PINRESET
     ```
 
-    Change your `ASMFLAGS` to use your `custom_board.h` configuration.
+    Your board may require additional configuration options. Be sure to add those to this board. The default options are listed above.
 
-    ```
-    - ASMFLAGS += -DBOARD_PCA10059
-    + ASMFLAGS += -DBOARD_CUSTOM
-    ```
+6. Finally, open up the `Makefile` in the root directory of the project and add support for your board by adding your board name to the `SUPPORTED_BOARDS` definition at the top of your file.
 
-    Some boards (such as the Maker Diary USB Dongle) are configured to use GPIO as a pin reset, and thus will prevent bootloader entry if this is enabled. Check with your manufacturer, then comment out the following lines if necessary.
 
-    ```
-    - ASMFLAGS += -DCONFIG_GPIO_AS_PINRESET
-    + # ASMFLAGS += -DCONFIG_GPIO_AS_PINRESET
-
-    - CFLAGS += -DCONFIG_GPIO_AS_PINRESET
-    + # CFLAGS += -DCONFIG_GPIO_AS_PINRESET
-    ```
-
-6. Finally, open up the `Makefile` in the root directory of the project and add support for your board.
-
-    - Add your board name to the `SUPPORTED_BOARDS` definition at the top of your file.
-    - Add a `.PHONY` and target to directly build your board.
-        ```
-        .PHONY: board_name
-        board_name: check-env
-            $(MAKE) -C boards/board_name/s140/armgcc
-        ```
-
-Assuming your board is ready, you should be able to compile PBrick for your new board by running `make BOARD=<board>`.
+Assuming your board is ready, you should be able to compile PBrick for your new board by running `make <board>`.

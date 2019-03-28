@@ -12,7 +12,7 @@ This section contains information on developing with PBrick
 
 [Getting Started Guide](Getting-Started)
 
-[Adding support for new boards](Adding-Support-For-New-Boards)
+[Adding Support for New Boards](Adding-Support-For-New-Boards)
 
 ## Boards
 
