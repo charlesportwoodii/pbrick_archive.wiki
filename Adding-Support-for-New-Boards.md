@@ -110,7 +110,4 @@ Adding support for a new board is relatively straight-forward.
 
     Your board may require additional configuration options. Be sure to add those to this board. The default options are listed above.
 
-6. Finally, open up the `Makefile` in the root directory of the project and add support for your board by adding your board name to the `SUPPORTED_BOARDS` definition at the top of your file.
-
-
 Assuming your board is ready, you should be able to compile PBrick for your new board by running `make <board>`.
