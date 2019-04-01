@@ -16,15 +16,13 @@ Before you get started, you'll need to download and install a few dependencies.
 
   > Note that you may need to adjust `components/toolchain/gcc/Makefile.posix` with the path to `gcc-arm-none-eabi-7-2018-q2-update/bin/`.
 
-3. Download or port the [Adafruit nRF52 Bootloader](https://github.com/adafruit/Adafruit_nRF52_Bootloader).
+3. Download or port the [Adafruit nRF52 Bootloader](https://github.com/adafruit/Adafruit_nRF52_Bootloader) to your board and flash.
 
-4. Most chips can be flashed with [nRF Connect](https://www.nordicsemi.com/Software-and-Tools/Development-Tools/nRF-Connect-for-desktop). Other chips such as the [Sparkfun Pro nRF52 Mini](boards/sparkfun-pro-mini.md) can be flashed via the U2F USB interface.
+  > You'll need a J-Link/SWD debugger to flash the bootloader. More information about flashing the bootloader is available on the board specific page.
 
-5. The [nRF Command Line Tools](https://www.nordicsemi.com/Software-and-Tools/Development-Tools/nRF5-Command-Line-Tools) provide `mergehex` and `nrfjprog`, which you may need in the event of a bad flash or bootloader change.
+4. The [nRF Command Line Tools](https://www.nordicsemi.com/Software-and-Tools/Development-Tools/nRF5-Command-Line-Tools) provide `mergehex` and `nrfjprog`, which you may need in the event of a bad flash or bootloader change.
 
-6. If you have a J-Link SWD debugger [J-Link Commander](https://www.segger.com/products/debug-probes/j-link/tools/j-link-commander/) is also useful for debugging.
-
-7. Install [adafruit-nrfutil](https://github.com/adafruit/Adafruit_nRF52_nrfutil)
+5. Install [adafruit-nrfutil](https://github.com/adafruit/Adafruit_nRF52_nrfutil)
 
   > pip3 install --user adafruit-nrfutil
 
