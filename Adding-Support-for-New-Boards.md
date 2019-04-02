@@ -5,9 +5,7 @@ Each board has the following directory and file structure within the `boards/` d
 ```
 board_model/
     s140/
-        armgcc/
-            Makefile
-            pbrick_gcc_nrf52.ld
+        Makefile
         config/
             sdk_config.h
         include/
@@ -17,9 +15,7 @@ board_model/
 
 The first level (s140) representes the soft-device used by the board.
 
-The `armgcc` folder contains any linker configuration needed by your board (usually to set the memory layout), and a board-specific `Makefile` used to actually compile the board. The `Makefile` for most boards is pretty similar.
-
-Within the `config` directory is your boards `sdk_config.h` header file which is specific to your board. Depending upon your exact chipset, your boards `sdk_config.h` may contain minor optimizations. In general though this file enables bluetooth, gpio pins, pwm, and other necessary functions.
+The `Makefile` defines any custom board options required by your board.
 
 The `include` directory is where all the configuration happens.
 
@@ -36,16 +32,12 @@ Adding support for a new board is relatively straight-forward.
 1. First, we need to create the necessary directory structure.
 
     ```
-    mkdir -p board_name/s140/armgcc board_name/s140/config board_name/s140/include
+    mkdir -p board_name/s140/include
     ```
 
     > Be sure to appropriately name your board, and use the correct Soft Device version.
 
-2. Next, copy the `sdk_config.h` file from any existing board to your `config` directory.
-
-    > There are relatively few differences between boards for `sdk_config.h`. In general you should be able to use any boards `sdk_config.h` file without any problems.
-
-3. If you're adding support for a board not explicitly declared in the nordic SDK, you'll need to create a `custom_board.h`. This contains definition mappings for onboard LEDs and GPIO pins. Most manufacturers will provide this if they claim support for the nRF52 SDK (Sparkfun is particularly good at this).
+2. If you're adding support for a board not explicitly declared in the nordic SDK, you'll need to create a `custom_board.h`. This contains definition mappings for onboard LEDs and GPIO pins. Most manufacturers will provide this if they claim support for the nRF52 SDK (Sparkfun is particularly good at this).
 
     If your manufactuer doesn't provide a board head, you'll need to define one your own. Reference `components/boards/boards.h` for any definitions you need to define.
 
@@ -94,12 +86,10 @@ Adding support for a new board is relatively straight-forward.
 
 5. Similar to your `custom_board.h`, most manufacturers will provide linker options to maximize available memory. Even with the soft-device, Pbrick is relatively small, so if you are unable to find an optimized linker file copy a linker file from the BLE_BLINKY app in the SDK BLE PERIPHIAL directory and rename it to `pbrick_gcc_nrf52.ld` and place it in your `armgcc` directory.
 
-6. Next, create a `Makefile` for your board in your boards `s140/armgcc` directory.
+6. Next, create a `Makefile` for your board in your boards `s140` directory.
 
     ```
-    include ../../../Makefile.boards
-
-    PROJECT_NAME := pbrick_<board_name>
+    include ../../Makefile.boards
 
     CFLAGS += -DBOARD_CUSTOM
     CFLAGS += -DCONFIG_GPIO_AS_PINRESET

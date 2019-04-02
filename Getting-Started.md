@@ -62,4 +62,15 @@ After building, a board specific `hex` file will be placed in the root applicati
 
 ## Flashing
 
-< Todo: Add screenshots of flashing process >
+Once your program is built, you can flash the program directly from `make` by running the following command:
+
+> Note that flashing requires a compatible Adafruit nRF52 Bootloader pre-flashed on the device.
+
+1. Put your device into DFU mode. Most devices can be put into DFU by double tapping the RST button. As the reset procedure varies per board, reference the board specific implementation in the Adafruit nRF52 Bootload repository.
+
+2. Flash your board with the appropriate image.
+```
+make SERIAL_PORT=/dev/tty.usbmodem1431201 BOARD=mdk-usb-dongle flash
+```
+
+> Flashing may take a few seconds. Do not unplug the dongle during flashing as it may corrupt the chip.
