@@ -1,4 +1,4 @@
-![nRF52840 USB Dongle (pca10059)](images/nRF52840 Dongle.png)
+![nRF52840 USB Dongle (pca10059)](images/nRF52840-Dongle.png)
 
 ## A word of caution before working with this board
 
