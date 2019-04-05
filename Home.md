@@ -14,6 +14,8 @@ This section contains information on developing with PBrick
 
 [Adding Support for New Boards](Adding-Support-For-New-Boards)
 
+[Debugging](Debugging)
+
 ## Boards
 
 Detailed information for each board, including pin-outs, resetting, and other useful information.
@@ -24,6 +26,6 @@ Detailed information for each board, including pin-outs, resetting, and other us
 
 [Sparkfun Pro nRF52 Mini](Sparkfun-Pro-nRF52-Mini)
 
-## Bluetooth Control
+## Bluetooth Services
 
 [Services](Bluetooth-Services)
