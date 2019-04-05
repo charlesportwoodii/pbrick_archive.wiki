@@ -96,7 +96,14 @@ Adding support for a new board is relatively straight-forward.
 
     ASMFLAGS += -DBOARD_CUSTOM
     ASMFLAGS += -DCONFIG_GPIO_AS_PINRESET
+
+    ifeq ($(PBRICK_DEBUG), 1)
+    CFLAGS += -DNRF_LOG_BACKEND_UART_TX_PIN=<SET UART_PIN_FOR_DEBUGGING>
+    ASMFLAGS += -DNRF_LOG_BACKEND_UART_TX_PIN=<SET UART_PIN_FOR_DEBUGGING>
+    endif
     ```
+
+    > Make sure you set the UART_TX_PIN, otherwise the board won't compile if `PBRICK_DEBUG` is set.
 
     Your board may require additional configuration options. Be sure to add those to this board. The default options are listed above.
 
