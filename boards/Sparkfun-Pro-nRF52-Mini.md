@@ -20,7 +20,7 @@ While not cheap, this board provides a lot of options most other boards don't ha
 
 ### Cons
 - Stock bootloader is _based_ off of the Adafruit Bootloader, but isn't exactly.
-- At nearly $30 USB, this board is pricy. You can get 3 MDK or PCA10059 boards for the same price, and for only $5-10 more you can get a development kit from Maker Diary or Nordic. At this price point I'd expect there to be an integrated debugger.
+- At nearly $30 USB, this board is pricey. You can get 3 MDK or PCA10059 boards for the same price, and for only $5-10 more you can get a development kit from Maker Diary or Nordic. At this price point I'd expect there to be an integrated debugger.
 - Soldering and connecting to a board will either block acces to the front switch for power, or block access to the SWD CLK/IO pins on the back. If you want a backup recovery method, make sure you have the SWIO/CLK pins soldered to something before connecting to your project.
 
 ## Flashing the Bootloader
