@@ -27,6 +27,7 @@ As an additional convenience, setting `PBRICK_AUTO_LIGHTS_ON_AT_BOOT` within you
 Lighting can be controlled by a 2 byte control. Definitions are as follows:
 
 General on/off lighting can be controlled with 0 or FFFF
+
 | Payload | Description |
 |---------|-------------|
 | 0x0000  | Powers off all lighting |
