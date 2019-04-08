@@ -34,8 +34,8 @@ To add custom lighting behavior you'll need to write your own code and make a fe
 
     > This method has a minimum of 2 bytes, and will have up to a maximum of 8 bytes, which should provide you with sufficient space to perform a variety of options and lighting functionality.
 
-2. Add `PBRICK_CUSTOM=1` to your `make command:
+2. Add `PBRICK_LIGHT_CUSTOM=1` to your `make command:
 
     ```
-    make PBRICK_CUSTOM=1 BOARD=mdk-usb-dongle clean default
+    make PBRICK_LIGHT_CUSTOM=1 BOARD=mdk-usb-dongle clean default
     ```
