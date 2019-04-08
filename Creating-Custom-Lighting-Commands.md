@@ -26,7 +26,7 @@ To add custom lighting behavior you'll need to write your own code and make a fe
      * @param[in] uint8_t[]     option      2-8 bytes of data.
      * @return void
      */
-    void pbrick_light_custom_set(uint8_t option[]);
+    void pbrick_light_custom_set(const uint8_t option[]);
     ```
 
     > Your `pbrick_light_custom.c` won't interfere with any other PBrick functionality.
