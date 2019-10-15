@@ -70,4 +70,10 @@ A special control code exists to make certain sets of lights blink. These are de
 | 0x1103  | Blinks "right" lighting 3 times |
 
 > Note that "blinking" is done by toggling the GPIO pin on and off, and thus is a blocking action for the CPU which is why the blinking is restricted to 3 blinks. While the lights are blinking the CPU will be blocking from performing other options, and any queued commands from the soft-device won't execute until they finish.
-> If you need constant blinking, consider using a capaciter connected to any of the accessory lighting to have endless blinking that doesn't block the ARM chip.
+> If you need constant blinking, consider using a capacitor connected to any of the accessory lighting to have endless blinking that doesn't block the ARM chip.
+
+## Custom Lighting
+
+Custom lighting configurations can be added by defining your own `pbrick_light_custom.c` in the root directory of the repository and by implementing the header definitions within `pbrick_light_custom.h`.
+
+A undefined mock implementation is available in `.travis/pbrick_light_custom.c`.
