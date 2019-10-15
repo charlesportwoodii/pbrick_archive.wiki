@@ -24,7 +24,7 @@ As an additional convenience, setting `PBRICK_AUTO_LIGHTS_ON_AT_BOOT` within you
 
 > Make sure to use the right resistor when running LED lighting directly off the board. Excessive current draw may cause issues with the nRF52 on-board chip.
 
-Lighting can be controlled by a 2 byte control. Definitions are as follows:
+Lighting can be controlled by a 8 byte control. The default definitions only utilize the first two bytes, however custom implementations may use up to 8 bytes. Definitions are as follows:
 
 General on/off lighting can be controlled with 0 or FFFF
 
@@ -32,7 +32,6 @@ General on/off lighting can be controlled with 0 or FFFF
 |---------|-------------|
 | 0x0000  | Powers off all lighting |
 | 0xFFFF  | Powers on all lighting |
-
 
 In general, all other lighting is controlled by specifying a group and an option as 2 bytes.
 
@@ -77,3 +76,5 @@ A special control code exists to make certain sets of lights blink. These are de
 Custom lighting configurations can be added by defining your own `pbrick_light_custom.c` in the root directory of the repository and by implementing the header definitions within `pbrick_light_custom.h`.
 
 A undefined mock implementation is available in `.travis/pbrick_light_custom.c`.
+
+Your custom definition allows for 8 bytes of data to be sent over the BLE connection.
