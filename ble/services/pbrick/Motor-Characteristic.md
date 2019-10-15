@@ -10,7 +10,7 @@ The first byte provides motor selection (0x01, 0x02, 0x03, 0x04). Unconnected mo
 
 The motor alignments to pin definitions are as follows:
 
-| Motor # | P0 | P1 | PWM (Only for 3 wire ICs |
+| Motor # | P0 | P1 | PWM (Only for 3 wire ICs) |
 |---------|----|----|--------------------------|
 | 1 | `PBRICK_PWM0_P1` | `PBRICK_PWM0_P1` | `PBRICK_PWM0_PWM` |
 | 2 | `PBRICK_PWM1_P1` | `PBRICK_PWM1_P1` | `PBRICK_PWM1_PWM` |
