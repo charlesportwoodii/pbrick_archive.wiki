@@ -6,8 +6,6 @@ Each board has the following directory and file structure within the `boards/` d
 board_model/
     s140/
         Makefile
-        config/
-            sdk_config.h
         include/
             pbrick_board.h
             custom_board.h
@@ -39,7 +37,7 @@ Adding support for a new board is relatively straight-forward.
 
 2. If you're adding support for a board not explicitly declared in the nordic SDK, you'll need to create a `custom_board.h`. This contains definition mappings for onboard LEDs and GPIO pins. Most manufacturers will provide this if they claim support for the nRF52 SDK (Sparkfun is particularly good at this).
 
-    If your manufactuer doesn't provide a board head, you'll need to define one your own. Reference `components/boards/boards.h` for any definitions you need to define.
+    If your manufacture doesn't provide a board head, you'll need to define one your own. Reference `components/boards/boards.h` for any definitions you need to define.
 
 4. Next, you'll need to create your own `pbrick_board.h`.
 
@@ -97,7 +95,7 @@ Adding support for a new board is relatively straight-forward.
     ASMFLAGS += -DBOARD_CUSTOM
     ASMFLAGS += -DCONFIG_GPIO_AS_PINRESET
 
-    ifeq ($(PBRICK_DEBUG), 1)
+    ifeq ($(DEBUG), 1)
     CFLAGS += -DNRF_LOG_BACKEND_UART_TX_PIN=<SET UART_PIN_FOR_DEBUGGING>
     ASMFLAGS += -DNRF_LOG_BACKEND_UART_TX_PIN=<SET UART_PIN_FOR_DEBUGGING>
     endif
