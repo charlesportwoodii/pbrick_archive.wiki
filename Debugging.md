@@ -2,7 +2,7 @@ The following section contains debugging and logging information for developers 
 
 ## Logging
 
-Logging is supported both over J-LINK/SWD, and over UART for debug builds built with `PBRICK_DEBUG` definition.
+Logging is supported both over J-LINK/SWD, and over UART for debug builds built with `DEBUG` definition.
 
 ### UART
 
