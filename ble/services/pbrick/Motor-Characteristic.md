@@ -17,7 +17,7 @@ The motor alignments to pin definitions are as follows:
 | 3 | `PBRICK_PWM2_P1` | `PBRICK_PWM2_P1` |  |
 | 4 | `PBRICK_PWM3_P1` | `PBRICK_PWM3_P1` |  |
 
-Motor 1 and 2 operate on a dual channel PWM, whereas motor 3 and 4 each operate on their own dual channel PWM.
+Motor 1 and 2 operate on a dual channel PWM, whereas motor 3 and 4 each operate on their own dual channel PWM. If motor 2 is not defined, Motor 1 will operate on a single channel PWM.
 
 > For convenience, the second byte will accept any value up to `FF`. Any value higher than or equal to `64` will set to `64`.
 
