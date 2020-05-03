@@ -15,7 +15,6 @@ The PBrick service exports controls several controls. Details for each character
 
 | Characteristic                   | Detail                                  |
 |----------------------------------|-----------------------------------------|
-| [Lighting](Lighting-Characteristic) | Provides programmable lighting control. |
 | [Motor](Motor-Characteristic)       | Provides control for PWM motor. |
 
 ## DFU Service
